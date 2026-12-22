@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b4d">
+<title>Phiếu khám phá bản thân & định hướng nghề nghiệp</title>
+<style>
+:root{--ink:#171717;--muted:#666;--line:#e5e5e5;--bg:#f7f7f7;--accent:#c71920;--soft:#fff0f0;--white:#fff}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:#202939;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#151515,#3a080b 72%,#c71920);color:white;padding:34px 18px 28px}
+.hero{max-width:850px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:700}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:10px 0 12px}.hero p{max-width:720px;color:#f4eaea;margin:0}
+main{max-width:850px;margin:22px auto 60px;padding:0 14px}
+.notice{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.notice strong{color:var(--ink)} .notice ul{margin:8px 0 0;padding-left:20px;color:#475467}
+.progress-wrap{position:sticky;top:0;z-index:5;background:rgba(244,247,251,.95);backdrop-filter:blur(8px);padding:10px 0 12px}
+.progress-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.progress{height:7px;background:#e4e9f1;border-radius:99px;overflow:hidden}.progress>div{height:100%;width:0;background:#c71920;transition:width .2s}
+.section{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 3px 14px rgba(20,40,80,.035)}
+.section-head{margin-bottom:18px}.section-no{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+h2{font-size:21px;line-height:1.3;color:var(--ink);margin:4px 0 5px}.purpose{color:var(--muted);font-size:14px;margin:0}
+.field{padding:16px 0;border-top:1px solid #eef1f5}.field:first-of-type{border-top:0}
+label.q{display:block;font-weight:650;margin-bottom:9px;color:#25344d}
+.hint{font-size:13px;color:var(--muted);margin:-4px 0 9px}
+textarea,input[type=text],input[type=number],select{width:100%;border:1px solid #cfd7e3;border-radius:11px;padding:12px 13px;font:inherit;color:#202939;background:#fff;outline:none}
+textarea{min-height:94px;resize:vertical}textarea:focus,input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(199,25,32,.12)}
+.options{display:grid;gap:9px}.option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #e3e8ef;border-radius:11px;background:#fff}
+.option:has(input:checked){border-color:#e39a9d;background:var(--soft)}.option input{margin-top:4px;accent-color:var(--accent);flex:0 0 auto}
+.option span{flex:1}.inline-note{font-size:12px;color:var(--muted);margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+button{border:0;border-radius:12px;padding:13px 17px;font:600 15px inherit;cursor:pointer}
+.primary{background:#c71920;color:white}.secondary{background:#ededed;color:var(--ink)}.ghost{background:white;border:1px solid var(--line);color:var(--ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:12px 0 30px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#171717;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;display:none;z-index:10}
+@media(max-width:600px){header{padding:27px 17px 23px}.section{padding:16px}.two{grid-template-columns:1fr}main{padding:0 10px}.actions button{width:100%}}
+
+.tab-nav{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 12px;scrollbar-width:thin;position:sticky;top:0;z-index:8;background:rgba(247,247,247,.97);backdrop-filter:blur(8px)}
+.tab-btn{flex:0 0 auto;background:#fff;color:#555;border:1px solid #ddd;padding:9px 12px;border-radius:999px;font-size:13px;font-weight:650}
+.tab-btn.active{background:#171717;color:#fff;border-color:#171717}
+.tab-btn.done{border-color:#c71920;color:#c71920}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.step-actions{display:flex;justify-content:space-between;gap:10px;margin:14px 0 20px}
+.step-actions button{min-width:120px}
+.privacy-note{background:#fff7f7;border:1px solid #efc5c7;border-radius:13px;padding:15px;margin:12px 0 16px;font-size:13px;color:#3c3030}
+.privacy-note h3{font-size:15px;color:#171717;margin:0 0 6px}
+#exportPanel{display:none}
+@media(max-width:600px){.tab-nav{margin:0 -2px}.tab-btn{font-size:12px;padding:8px 10px}.step-actions button{flex:1}}
+@media print{.tab-nav,.step-actions,.progress-wrap,.actions{display:none!important}.tab-panel{display:block!important}#exportPanel{display:block!important}}
+
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">Phiếu tự khám phá & thấu hiểu bản thân</div>
+<h1>Hiểu mình để chọn hướng đi phù hợp</h1>
+<p>Không cần biết ngay mình muốn làm nghề gì. Hãy bắt đầu bằng việc quan sát trải nghiệm, sở thích, năng lực và điều bạn coi trọng.</p>
+</div></header>
+<main>
+<div class="notice">
+<strong>Trước khi bắt đầu</strong>
+<ul>
+<li>Không có câu trả lời đúng hay sai. Hãy trả lời chân thật theo trải nghiệm hiện tại.</li>
+<li>Nếu chưa từng trải nghiệm hoặc chưa biết, hãy ghi rõ. Không cần cố nghĩ ra đáp án.</li>
+<li>Ưu tiên ví dụ cụ thể thay vì chỉ ghi “thích”, “không thích”, “tốt” hay “chưa tốt”.</li>
+<li>Các câu hỏi không bắt buộc; bạn có thể để trống câu chưa muốn trả lời.</li>
+<li>Biểu mẫu không tự động gửi câu trả lời đi đâu. Khi hoàn tất, bạn chủ động tải tệp xuống và quyết định có gửi cho người tư vấn hay không.</li>
+</ul>
+</div>
+<div class="progress-wrap"><div class="progress-meta"><span id="progressText">Đã trả lời 0 câu</span><span id="progressPct">0%</span></div><div class="progress"><div id="bar"></div></div></div>
+<form id="careerForm">
+<div id="sections"></div>
+<div class="section" id="exportPanel">
+<div class="section-head"><div class="section-no">Hoàn tất</div><h2>Lưu và gửi câu trả lời</h2><p class="purpose">Bạn có thể tải câu trả lời thành tệp JSON hoặc CSV. Hãy gửi tệp đã tải cho người tư vấn.</p></div>
+<div class="privacy-note">
+<h3>Lưu ý về quyền riêng tư và bảo vệ dữ liệu cá nhân</h3>
+<p>Phiếu này không tự động gửi hoặc lưu câu trả lời của bạn trên máy chủ. Nội dung bạn nhập được xử lý ngay trên trình duyệt đang sử dụng. Chỉ khi bạn chủ động chọn tải xuống, câu trả lời mới được xuất thành tệp trên thiết bị của bạn.</p>
+<p>Bạn tự quyết định thông tin nào muốn cung cấp và có muốn gửi tệp cho người tư vấn hay không. Không cung cấp thông tin nhạy cảm hoặc thông tin của người khác nếu không cần thiết. Việc gửi tệp là tự nguyện; bạn có thể bỏ qua bất kỳ câu hỏi nào.</p>
+<p>Người tư vấn chỉ có thể phân tích những nội dung bạn chủ động chia sẻ. Nếu gửi tệp, hãy cân nhắc nơi lưu trữ và người có thể truy cập tệp đó.</p>
+</div>
+<div class="actions">
+<button type="button" class="primary" id="downloadJson">Tải câu trả lời (.json)</button>
+<button type="button" class="secondary" id="downloadCsv">Tải câu trả lời (.csv)</button>
+<button type="button" class="ghost" id="printBtn">In / lưu thành PDF</button>
+<button type="button" class="ghost" id="clearBtn">Xóa câu trả lời trên thiết bị</button>
+</div>
+<p class="inline-note">Lưu ý: Tệp tải xuống nằm trên thiết bị của bạn. Form này không tự động gửi dữ liệu cho người tư vấn.</p>
+</div>
+</form>
+<footer>Phiếu này không lưu trữ lại dữ liệu cá nhân của bạn. Bạn chỉ cung cấp những thông tin mà bạn mong muốn và cảm thấy phù hợp. Tất cả đều tự nguyện, không bắt buộc.<br>Quyền sở hữu nội dung bộ câu hỏi này thuộc về Ms. Lê Quyên.</footer>
+</main>
+<div id="toast"></div>
+<script>
+const sections = [
+{title:"Phần 1. Hiểu bản thân qua những điều bạn thích",purpose:"Tìm hiểu những hoạt động, chủ đề và trải nghiệm khiến bạn cảm thấy hứng thú, vui vẻ hoặc muốn chủ động tìm hiểu thêm.",questions:[
+["Câu 1. Khi có thời gian rảnh và không bị ai yêu cầu phải làm gì, bạn thường thích làm những hoạt động nào?","text"],
+["Câu 2. Có chủ đề, lĩnh vực hoặc vấn đề nào khiến bạn đặc biệt tò mò và thường chủ động tìm hiểu không? Hãy kể ra một vài ví dụ.","text"],
+["Câu 3. Hãy nhớ lại một hoạt động hoặc công việc mà bạn từng làm và cảm thấy rất vui, hào hứng hoặc say mê. Đó là hoạt động gì? Điều gì khiến bạn thích nó?","text"],
+["Câu 4. Có việc gì bạn sẵn sàng dành nhiều thời gian để làm, kể cả khi không được trả công hoặc không ai yêu cầu không? Vì sao?","text"],
+["Câu 5. Trong những hoạt động dưới đây, bạn thấy mình hứng thú với những hoạt động nào nhất? Có thể chọn nhiều đáp án và giải thích lý do.","multi",["Tìm hiểu, nghiên cứu một vấn đề mới","Phân tích thông tin, số liệu và tìm ra quy luật","Viết lách, sáng tạo nội dung, kể chuyện","Thiết kế hình ảnh, video hoặc sản phẩm","Giao tiếp, kết nối và gặp gỡ mọi người","Giúp đỡ, hướng dẫn hoặc chia sẻ kiến thức với người khác","Thuyết phục, đàm phán hoặc bán một sản phẩm","Lên kế hoạch, tổ chức và sắp xếp công việc","Tự tay làm ra một sản phẩm hoặc tạo ra thứ gì đó","Tìm cách giải quyết những vấn đề khó","Khám phá những trải nghiệm và lĩnh vực mới","Khác"]],
+["Câu 6. Có công việc hoặc hoạt động nào mà người khác thích nhưng bạn lại không hứng thú không? Vì sao?","text"]
+]},
+{title:"Phần 2. Hiểu cách bạn muốn làm việc",purpose:"Khám phá tính chất công việc và cách làm việc mà bạn cảm thấy phù hợp.",questions:[
+["Câu 7. Nếu được lựa chọn, bạn thích làm việc với đối tượng nào nhất? Hãy sắp xếp theo mức độ yêu thích hoặc ghi rõ thứ tự ưu tiên.","rank",["Con người: giao tiếp, tư vấn, hỗ trợ, kết nối","Dữ liệu: số liệu, báo cáo, phân tích","Ý tưởng: sáng tạo, nghiên cứu, phát triển ý tưởng","Sản phẩm: tạo ra, thiết kế, cải tiến sản phẩm","Hệ thống: quy trình, kế hoạch, vận hành","Công cụ, máy móc hoặc công nghệ","Khác"]],
+["Câu 8. Bạn thích cách làm việc nào hơn? Vì sao?","choiceText",["Có hướng dẫn cụ thể, quy trình rõ ràng và biết chính xác cần làm gì","Có mục tiêu rõ ràng nhưng được tự quyết định cách thực hiện","Được tự do khám phá, thử nghiệm và tìm ra cách làm riêng","Thích thay đổi tùy theo từng công việc"]],
+["Câu 9. Bạn thích làm việc theo hình thức nào hơn? Hãy giải thích lựa chọn của bạn.","choiceText",["Làm việc độc lập, tự chịu trách nhiệm về kết quả","Làm việc cùng một nhóm nhỏ","Làm việc trong một đội ngũ lớn, có nhiều người phối hợp","Thường xuyên gặp gỡ, giao tiếp với nhiều người khác nhau"]],
+["Câu 10. Khi tham gia một dự án, bạn thường thích đảm nhận phần việc nào nhất? Vì sao?","multiText",["Nghĩ ý tưởng và đề xuất hướng giải quyết","Tìm hiểu thông tin và nghiên cứu","Lập kế hoạch và phân chia công việc","Trực tiếp thực hiện và tạo ra sản phẩm","Kết nối, trao đổi và phối hợp với mọi người","Theo dõi tiến độ và kiểm tra kết quả","Thuyết trình, trình bày và thuyết phục người khác"]],
+["Câu 11. Bạn thích công việc có tính chất như thế nào? Hãy chọn tối đa 3 đặc điểm bạn mong muốn nhất.","multi",["Ổn định, có lịch trình và nhiệm vụ tương đối cố định","Đa dạng, thường xuyên có nhiệm vụ mới","Có mục tiêu và thử thách rõ ràng","Cho phép sáng tạo và thử nghiệm","Có nhiều cơ hội giao tiếp và tương tác","Cần tập trung chuyên sâu và ít bị gián đoạn"]],
+["Câu 12. Nếu phải lựa chọn, bạn thích làm một công việc mà mỗi ngày đều có những nhiệm vụ quen thuộc để ngày càng giỏi hơn, hay một công việc mà mỗi ngày đều có những vấn đề mới cần giải quyết? Vì sao?","text"]
+]},
+{title:"Phần 3. Hiểu điều gì tạo động lực cho bạn",purpose:"Tìm hiểu điều gì khiến bạn muốn cố gắng, cảm thấy công việc có ý nghĩa và muốn gắn bó.",questions:[
+["Câu 13. Khi nghĩ về một công việc tốt, điều gì quan trọng nhất đối với bạn? Hãy chọn tối đa 5 yếu tố và ghi thứ tự ưu tiên.","rank",["Thu nhập tốt","Công việc ổn định","Có cơ hội học hỏi và phát triển","Được làm công việc mình yêu thích","Được tự do và chủ động trong công việc","Được ghi nhận và đánh giá cao","Có cơ hội thăng tiến","Được làm việc với những người giỏi","Có người quản lý tốt và đồng hành","Có thời gian dành cho gia đình và bản thân","Có cơ hội tạo ra giá trị cho cộng đồng","Được làm việc trong môi trường sáng tạo","Có cơ hội làm việc quốc tế","Khác"]],
+["Câu 14. Nếu được lựa chọn giữa những công việc sau, bạn nghiêng về lựa chọn nào hơn? Vì sao?","choiceText",["Thu nhập tốt nhưng nhiệm vụ không thực sự thú vị với bạn","Công việc thú vị, đúng sở thích nhưng thu nhập ban đầu chưa cao","Công việc có nhiều cơ hội học hỏi nhưng áp lực và yêu cầu cao","Công việc ổn định, ít áp lực nhưng cơ hội phát triển không nhiều"]],
+["Câu 15. Bạn muốn người khác ghi nhận mình là một người như thế nào trong công việc? Ví dụ: người có chuyên môn giỏi, sáng tạo, đáng tin cậy, giải quyết vấn đề tốt, có khả năng lãnh đạo...","text"],
+["Câu 16. Điều gì có thể khiến bạn cảm thấy tự hào và có động lực khi kết thúc một ngày làm việc?","text"],
+["Câu 17. Có điều gì bạn tuyệt đối không muốn phải đánh đổi để có được một công việc tốt không? Ví dụ: sức khỏe, thời gian cho gia đình, sự tự do, nguyên tắc cá nhân, cơ hội phát triển...","text"]
+]},
+{title:"Phần 4. Nhận diện thế mạnh và khả năng của bạn",purpose:"Tìm hiểu những điều bạn làm tốt, những năng lực đã có và khả năng bạn muốn phát triển.",questions:[
+["Câu 18. Theo bạn, 3 điểm mạnh nổi bật nhất của bản thân là gì? Hãy kể một tình huống thực tế chứng minh cho mỗi điểm mạnh.","text"],
+["Câu 19. Mọi người xung quanh thường nhận xét hoặc tìm đến bạn để nhờ giúp đỡ những việc gì?","text"],
+["Câu 20. Hãy kể về một việc bạn từng làm mà bạn cảm thấy mình đã làm rất tốt hoặc đạt được kết quả đáng tự hào. Bạn đã làm gì? Kết quả như thế nào? Điều gì giúp bạn làm tốt việc đó?","text"],
+["Câu 21. Khi gặp một vấn đề khó, bạn thường có xu hướng xử lý như thế nào? Hãy kể một ví dụ thực tế.","multiText",["Tự tìm hiểu và nghiên cứu","Hỏi người có kinh nghiệm","Phân tích nguyên nhân và tìm cách giải quyết","Thử nhiều cách khác nhau","Nhờ người khác hỗ trợ","Chia nhỏ vấn đề và giải quyết từng bước","Cách khác"]],
+["Câu 22. Bạn cảm thấy mình học nhanh hoặc dễ tiếp thu nhất khi học những kiến thức, kỹ năng thuộc lĩnh vực nào?","text"],
+["Câu 23. Có kỹ năng hoặc lĩnh vực nào bạn rất muốn giỏi nhưng hiện tại chưa làm tốt không? Bạn đã từng thử học hoặc rèn luyện chưa?","text"],
+["Câu 24. Theo bạn, 3 điểm yếu hoặc hạn chế lớn nhất đang cản trở bạn trong học tập, công việc hoặc phát triển bản thân là gì?","text"]
+]},
+{title:"Phần 5. Môi trường làm việc bạn mong muốn",purpose:"Xác định môi trường, cách quản lý và điều kiện làm việc giúp bạn phát huy khả năng.",questions:[
+["Câu 25. Bạn muốn làm việc trong môi trường như thế nào? Vì sao?","choiceText",["Công ty lớn, có hệ thống và quy trình rõ ràng","Công ty nhỏ, linh hoạt, mọi người có thể làm nhiều việc","Công ty khởi nghiệp, nhiều cơ hội thử nghiệm và xây dựng","Tổ chức chuyên nghiệp, có tiêu chuẩn cao","Môi trường sáng tạo, cởi mở","Chưa có hình dung cụ thể"]],
+["Câu 26. Bạn mong muốn người quản lý trực tiếp của mình có phong cách như thế nào?","multiText",["Hướng dẫn chi tiết và thường xuyên kiểm tra","Giao mục tiêu và để nhân viên tự chủ","Thường xuyên phản hồi, góp ý để nhân viên tiến bộ","Sẵn sàng hỗ trợ khi nhân viên gặp khó khăn","Trao quyền và tin tưởng nhân viên"]],
+["Câu 27. Bạn thích nhịp độ công việc như thế nào?","choiceText",["Ổn định, có thể chủ động sắp xếp thời gian","Nhanh, nhiều nhiệm vụ và thử thách","Có những giai đoạn tập trung cao độ, xen kẽ thời gian nghỉ ngơi","Linh hoạt, thay đổi theo từng dự án"]],
+["Câu 28. Bạn mong muốn cách thức làm việc như thế nào?","choiceText",["Làm việc trực tiếp tại văn phòng","Làm việc từ xa","Kết hợp văn phòng và từ xa","Công việc thường xuyên di chuyển, gặp gỡ bên ngoài","Chưa có ưu tiên"]],
+["Câu 29. Có điều gì trong môi trường làm việc khiến bạn cảm thấy rất khó chịu hoặc không muốn tiếp tục làm việc không? Hãy mô tả cụ thể nếu từng trải nghiệm.","text"]
+]},
+{title:"Phần 6. Nhận diện những điều bạn không phù hợp hoặc chưa sẵn sàng",purpose:"Hiểu những giới hạn, nỗi lo và những điều bạn chưa muốn đối mặt khi đi làm.",questions:[
+["Câu 30. Có loại công việc hoặc nhiệm vụ nào bạn nghĩ mình sẽ không thích làm thường xuyên không? Vì sao?","text"],
+["Câu 31. Trong những tình huống dưới đây, tình huống nào khiến bạn cảm thấy áp lực hoặc khó chịu nhất? Hãy chọn những tình huống khiến bạn lo ngại nhất và giải thích.","multiText",["Phải thường xuyên giao tiếp với người lạ","Phải thuyết phục và xử lý sự từ chối","Phải làm việc với số liệu và chi tiết","Phải sáng tạo ý tưởng liên tục","Phải chịu áp lực doanh số hoặc chỉ tiêu","Phải làm việc với thời hạn rất gấp","Phải xử lý nhiều việc cùng lúc","Phải làm việc theo quy trình và ít được tự chủ","Phải làm việc với những người có quan điểm khác biệt","Phải chịu trách nhiệm về quyết định của mình"]],
+["Câu 32. Có điều gì bạn muốn thử nhưng chưa dám làm vì sợ thất bại, sợ không đủ khả năng hoặc sợ người khác đánh giá không?","text"],
+["Câu 33. Bạn nghĩ mình cần cải thiện điều gì để có thể tự tin bước vào môi trường làm việc chuyên nghiệp?","text"],
+["Câu 34. Có điều gì về bản thân mà bạn đang cảm thấy chưa hiểu rõ hoặc chưa tìm được câu trả lời không?","text"]
+]},
+{title:"Phần 7. Hình dung tương lai và mong muốn nghề nghiệp",purpose:"Tìm hiểu hình dung của bạn về cuộc sống, công việc và hướng phát triển trong tương lai.",questions:[
+["Câu 35. Nếu tưởng tượng về cuộc sống của mình sau 5 năm, bạn mong muốn cuộc sống đó sẽ như thế nào? Có thể mô tả về công việc, thời gian, thu nhập, các mối quan hệ và trải nghiệm.","text"],
+["Câu 36. Bạn muốn trở thành một người như thế nào trong công việc sau 3–5 năm?","choiceText",["Một chuyên gia giỏi trong lĩnh vực của mình","Một người quản lý, lãnh đạo đội nhóm","Một người làm kinh doanh hoặc tự xây dựng công việc riêng","Một người có thể làm việc độc lập và tự chủ","Một người có chuyên môn đa dạng, có thể làm nhiều lĩnh vực","Chưa có hình dung cụ thể"]],
+["Câu 37. Có ngành nghề, lĩnh vực hoặc vị trí công việc nào bạn từng nghĩ đến hoặc tò mò muốn thử không? Hãy liệt kê tất cả, kể cả những lựa chọn bạn chưa chắc chắn.","text"],
+["Câu 38. Bạn biết gì về những công việc đó? Theo bạn, một người làm công việc đó sẽ thực hiện những nhiệm vụ gì trong một ngày làm việc bình thường?","text"],
+["Câu 39. Điều gì khiến bạn chưa lựa chọn hoặc chưa bắt đầu theo đuổi một hướng nghề nghiệp cụ thể?","multiText",["Chưa hiểu bản thân","Chưa biết mình giỏi gì","Thiếu thông tin về nghề nghiệp","Áp lực gia đình","Hạn chế tài chính","Sợ lựa chọn sai","Chưa có kinh nghiệm","Chưa biết bắt đầu từ đâu","Lý do khác"]],
+["Câu 40. Nếu không bị ảnh hưởng bởi kỳ vọng của gia đình, bạn bè hay sự đánh giá của xã hội, bạn muốn thử làm công việc hoặc theo đuổi lĩnh vực nào nhất? Vì sao?","text"],
+["Câu 41. Trong 6 tháng tới, bạn mong muốn thay đổi hoặc đạt được điều gì liên quan đến học tập, công việc và định hướng nghề nghiệp?","text"]
+]},
+{title:"Phần 8. Tự đánh giá và chia sẻ thêm",purpose:"Chia sẻ những điều mà các câu hỏi phía trên chưa đề cập đến.",questions:[
+["Câu 42. Nếu phải mô tả bản thân bằng 5 từ hoặc cụm từ, bạn sẽ chọn những từ nào? Vì sao?","text"],
+["Câu 43. Có trải nghiệm, sự kiện hoặc giai đoạn nào trong cuộc sống đã ảnh hưởng nhiều đến cách bạn suy nghĩ về công việc và tương lai không?","text"],
+["Câu 44. Hiện tại, điều khiến bạn băn khoăn nhất về con đường nghề nghiệp của mình là gì?","text"],
+["Câu 45. Bạn mong muốn nhận được sự hỗ trợ hoặc lời khuyên gì từ người tư vấn để có thể hiểu bản thân và lựa chọn hướng đi tốt hơn?","text"]
+]},
+{title:"Phần 9. Thông tin bổ sung",purpose:"Không bắt buộc. Bạn chỉ chia sẻ những thông tin mình cảm thấy thoải mái; nếu không muốn cung cấp, bạn có thể bỏ qua toàn bộ phần này.",questions:[
+["Họ và tên","short"],["Độ tuổi","short"],["Trình độ học vấn","short"],["Ngành học hoặc chuyên ngành (nếu có)","short"],["Tình trạng hiện tại","choice",["Đang đi học","Mới tốt nghiệp","Đang đi làm","Đang nghỉ việc","Muốn chuyển nghề","Khác"]],
+["Kinh nghiệm làm việc (nếu có): Công việc từng làm, thời gian và nhiệm vụ chính.","text"],
+["Các khóa học, chứng chỉ hoặc kỹ năng đã được đào tạo (nếu có).","text"],
+["Những điều kiện cá nhân cần cân nhắc khi lựa chọn công việc (ví dụ: địa điểm, thời gian, tài chính, trách nhiệm gia đình...).","text"]
+]}
+];
+
+const root=document.getElementById('sections');
+const tabLabels=['Sở thích','Cách làm việc','Động lực','Thế mạnh','Môi trường','Giới hạn','Tương lai','Chia sẻ thêm','Thông tin'];
+const tabNav=document.createElement('nav');tabNav.className='tab-nav';tabNav.setAttribute('aria-label','Các phần trong biểu mẫu');
+tabNav.id='tabNav';
+tabLabels.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.className='tab-btn';b.textContent=String(i+1).padStart(2,'0')+' · '+label;b.addEventListener('click',()=>showStep(i));tabNav.appendChild(b);});
+root.parentNode.insertBefore(tabNav,root);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fieldHTML(q,idx){
+ const [label,type,opts]=q; const id='q'+idx;
+ let control='';
+ if(type==='text'||type==='short'){
+  control=type==='short'?`<input type="text" id="${id}" name="${id}" autocomplete="off">`:`<textarea id="${id}" name="${id}" placeholder="Viết câu trả lời của bạn tại đây..."></textarea>`;
+ } else if(type==='choice'||type==='multi'||type==='rank'){
+  const inputType=type==='choice'?'radio':'checkbox';
+  control=`<div class="options">${opts.map((o,i)=>`<label class="option"><input type="${inputType}" name="${id}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>${type==='rank'?'<div class="inline-note">Bạn có thể chọn các mục ưu tiên. Ghi thứ tự ưu tiên hoặc giải thích ở ô bên dưới.</div>':''}`;
+  if(type==='rank') control+=`<textarea name="${id}_detail" placeholder="Ghi thứ tự ưu tiên (ví dụ: 1. ...; 2. ...; 3. ...) và lý do lựa chọn."></textarea>`;
+ } else if(type==='choiceText'||type==='multiText'){
+  const inputType=type==='choiceText'?'radio':'checkbox';
+  control=`<div class="options">${opts.map(o=>`<label class="option"><input type="${inputType}" name="${id}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div><textarea name="${id}_detail" placeholder="Giải thích lựa chọn hoặc chia sẻ ví dụ cụ thể..."></textarea>`;
+ }
+ return `<div class="field"><label class="q" for="${id}">${esc(label)}</label>${control}</div>`;
+}
+let index=1;
+sections.forEach((s,si)=>{
+ let inner=s.questions.map(q=>fieldHTML(q,index++)).join('');
+ root.insertAdjacentHTML('beforeend',`<section class="section tab-panel" data-step="${si}"><div class="section-head"><div class="section-no">PHẦN ${si+1}</div><h2>${esc(s.title)}</h2><p class="purpose">${esc(s.purpose)}</p></div>${inner}</section>`);
+});
+const form=document.getElementById('careerForm');
+let currentStep=0;
+const panels=[...document.querySelectorAll('.tab-panel')];
+const tabButtons=[...document.querySelectorAll('.tab-btn')];
+const exportPanel=document.querySelector('#careerForm > .section:last-child');
+const stepActions=document.createElement('div');stepActions.className='step-actions';
+stepActions.innerHTML='<button type="button" class="secondary" id="prevStep">← Phần trước</button><button type="button" class="primary" id="nextStep">Phần tiếp theo →</button>';
+root.after(stepActions);
+function showStep(i){
+ currentStep=Math.max(0,Math.min(i,panels.length-1));
+ panels.forEach((p,n)=>p.classList.toggle('active',n===currentStep));
+ tabButtons.forEach((b,n)=>{b.classList.toggle('active',n===currentStep);b.classList.toggle('done',n<currentStep);});
+ document.getElementById('prevStep').disabled=currentStep===0;
+ document.getElementById('nextStep').textContent=currentStep===panels.length-1?'Hoàn tất →':'Phần tiếp theo →';
+ exportPanel.style.display=currentStep===panels.length-1?'block':'none';
+ stepActions.style.display='flex';
+ tabButtons[currentStep].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+}
+document.getElementById('prevStep').addEventListener('click',()=>showStep(currentStep-1));
+document.getElementById('nextStep').addEventListener('click',()=>{if(currentStep<panels.length-1)showStep(currentStep+1);else{exportPanel.scrollIntoView({behavior:'smooth',block:'start'});}});
+showStep(0);
+
+function getAnswers(){
+ const out=[];
+ sections.forEach((s,si)=>{
+  s.questions.forEach((q,qi)=>{
+   const idx=sections.slice(0,si).reduce((n,x)=>n+x.questions.length,0)+qi+1;
+   const id='q'+idx; let value='';
+   const el=form.querySelector(`[name="${id}"]`);
+   if(el && el.type==='radio'){const checked=form.querySelector(`input[name="${id}"]:checked`);value=checked?checked.value:'';}
+   else if(el && el.type==='checkbox'){value=[...form.querySelectorAll(`input[name="${id}"]:checked`)].map(x=>x.value);}
+   else if(el){value=el.value;}
+   const detail=form.querySelector(`[name="${id}_detail"]`);
+   out.push({section:s.title,question:q[0],answer:value,additional:detail?detail.value:''});
+  });
+ });
+ return out;
+}
+function saveLocal(){updateProgress();}
+function updateProgress(){
+ const controls=[...form.querySelectorAll('textarea,input[type=text]')];
+ const answered=controls.filter(x=>x.value.trim()).length+[...form.querySelectorAll('input[type=radio]:checked')].length;
+ const total=controls.length+[...new Set([...form.querySelectorAll('input[type=radio]')].map(x=>x.name))].length;
+ const pct=total?Math.round(answered/total*100):0;
+ document.getElementById('progressText').textContent=`Đã có ${answered} mục được trả lời`;
+ document.getElementById('progressPct').textContent=pct+'%';
+ document.getElementById('bar').style.width=pct+'%';
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2400);}
+form.addEventListener('input',saveLocal);form.addEventListener('change',saveLocal);
+function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function filename(ext){const d=new Date().toISOString().slice(0,10);return `Tra-loi-dinh-huong-nghe-nghiep-${d}.${ext}`;}
+document.getElementById('downloadJson').onclick=()=>{
+ const data={formTitle:'Phiếu tự khám phá bản thân & định hướng nghề nghiệp',exportedAt:new Date().toISOString(),answers:getAnswers()};
+ download(filename('json'),JSON.stringify(data,null,2),'application/json;charset=utf-8');toast('Đã tải tệp câu trả lời JSON.');
+};
+document.getElementById('downloadCsv').onclick=()=>{
+ const rows=[['Phần','Câu hỏi','Câu trả lời','Thông tin bổ sung'],...getAnswers().map(a=>[a.section,a.question,Array.isArray(a.answer)?a.answer.join('; '):a.answer,a.additional])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ download(filename('csv'),'\ufeff'+csv,'text/csv;charset=utf-8');toast('Đã tải tệp câu trả lời CSV.');
+};
+document.getElementById('printBtn').onclick=()=>window.print();
+document.getElementById('clearBtn').onclick=()=>{
+ if(confirm('Bạn có chắc muốn xóa toàn bộ câu trả lời đã lưu trên thiết bị này?')){form.reset();updateProgress();toast('Đã xóa nội dung đang điền trên biểu mẫu.');}
+};
+updateProgress();
+</script>
+</body>
+</html>
